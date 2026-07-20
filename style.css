@@ -150,13 +150,11 @@ html[data-theme="light"] .modal-card {
 [dir="rtl"] .hero-title, [dir="rtl"] .section-title, [dir="rtl"] .nav-link, [dir="rtl"] .btn {
   font-family: var(--font-ar), var(--font-main);
 }
-[dir="rtl"] .nav-links { margin-right: 24px; margin-left: auto; }
 [dir="rtl"] .hero-content { text-align: right; margin-right: 50px; }
 [dir="rtl"] .hero-stats { justify-content: flex-start; }
 [dir="rtl"] .molecule-wrapper { right: auto; left: 5%; }
 
 /* LTR Language Mode (English) */
-[dir="ltr"] .nav-links { margin-left: 24px; margin-right: auto; }
 [dir="ltr"] .hero-content { margin-left: 50px; }
 
 /* ── 2. RESET & BASE ─────────────────────────────────── */
@@ -382,16 +380,28 @@ ul { list-style: none; }
   gap: 16px;
 }
 
-.nav-logo { display: flex; align-items: center; flex-shrink: 0; }
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
 .nav-logo-img { height: 44px; width: auto; filter: drop-shadow(0 0 8px var(--red-glow)); }
 
 .nav-links {
   display: flex;
   gap: 8px;
   align-items: center;
+  justify-content: center;
+  margin: 0 auto;
 }
-[dir="ltr"] .nav-links { margin-left: 24px; margin-right: auto; }
-[dir="rtl"] .nav-links { margin-right: 24px; margin-left: auto; }
+
+.nav-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
 .nav-link {
   font-family: var(--font-main);
   font-weight: 500;
