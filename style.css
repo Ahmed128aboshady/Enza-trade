@@ -150,12 +150,7 @@ html[data-theme="light"] .modal-card {
 [dir="rtl"] .hero-title, [dir="rtl"] .section-title, [dir="rtl"] .nav-link, [dir="rtl"] .btn {
   font-family: var(--font-ar), var(--font-main);
 }
-[dir="rtl"] .hero-content { text-align: right; margin-right: 50px; }
-[dir="rtl"] .hero-stats { justify-content: flex-start; }
 [dir="rtl"] .molecule-wrapper { right: auto; left: 5%; }
-
-/* LTR Language Mode (English) */
-[dir="ltr"] .hero-content { margin-left: 50px; }
 
 /* ── 2. RESET & BASE ─────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -523,7 +518,16 @@ ul { list-style: none; }
   box-shadow: 0 0 8px var(--red-glow);
 }
 
-.hero-content { position: relative; z-index: 2; max-width: 680px; }
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
@@ -544,10 +548,18 @@ ul { list-style: none; }
 .hero-title {
   font-family: var(--font-main); font-size: clamp(2.2rem, 4.2vw, 3.4rem);
   font-weight: 900; color: var(--text-100); line-height: 1.15; margin-bottom: 24px;
+  text-align: center;
 }
-.hero-subtitle { font-size: 1.1rem; color: var(--text-400); max-width: 540px; margin-bottom: 40px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 60px; }
-.hero-stats { display: flex; align-items: center; gap: 32px; }
+.hero-subtitle {
+  font-size: 1.1rem; color: var(--text-400); max-width: 580px;
+  margin: 0 auto 40px; text-align: center;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 60px;
+}
+.hero-stats {
+  display: flex; align-items: center; justify-content: center; gap: 32px; width: 100%;
+}
 .stat-number { font-family: var(--font-main); font-size: 2.2rem; font-weight: 800; color: var(--text-100); }
 .stat-suffix { font-family: var(--font-main); font-size: 1.6rem; font-weight: 800; color: var(--red-500); }
 .stat-label { display: block; font-size: 0.78rem; color: var(--text-600); font-weight: 500; margin-top: 4px; }
