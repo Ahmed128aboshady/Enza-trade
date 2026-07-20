@@ -367,6 +367,28 @@ document.getElementById('lang-toggle')?.addEventListener('click', () => {
   setLanguage(currentLang === 'en' ? 'ar' : 'en');
 });
 
+// ── Theme Switcher Engine (Light / Dark) ───────────────────
+function setTheme(theme) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  const themeIcon = document.getElementById('theme-icon');
+  if (themeIcon) {
+    themeIcon.textContent = theme === 'light' ? '☀️' : '🌙';
+  }
+}
+
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Load saved theme or default to dark
+(function initTheme() {
+  const saved = localStorage.getItem('theme') || 'dark';
+  setTheme(saved);
+})();
+
 // ── 6. NAVBAR SCROLL & INTERACTION ──────────────────────────
 (function initNavbar() {
   const nav  = document.getElementById('navbar');

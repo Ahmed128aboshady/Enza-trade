@@ -37,6 +37,79 @@
   --font-main: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-ar:   'Cairo', sans-serif;
+/* ── LIGHT MODE THEME OVERRIDES ────────────────────────── */
+[data-theme="light"] {
+  --dark-950:  #F8FAFC;
+  --dark-900:  #FFFFFF;
+  --dark-800:  #F1F5F9;
+  --dark-700:  #E2E8F0;
+  --dark-600:  #CBD5E1;
+
+  --text-100:  #0F172A;
+  --text-200:  #1E293B;
+  --text-400:  #475569;
+  --text-600:  #64748B;
+
+  --glass-bg:  rgba(15, 23, 42, 0.04);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --red-glass: rgba(232, 35, 42, 0.08);
+}
+
+[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .nav-links.open {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+[data-theme="light"] .hero-badge {
+  background: rgba(232, 35, 42, 0.06);
+  border-color: rgba(232, 35, 42, 0.2);
+}
+
+[data-theme="light"] .product-card,
+[data-theme="light"] .service-card,
+[data-theme="light"] .about-card,
+[data-theme="light"] .coa-widget,
+[data-theme="light"] .contact-form,
+[data-theme="light"] .info-item,
+[data-theme="light"] .why-item,
+[data-theme="light"] .m-spec-box {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .footer {
+  background: #F1F5F9;
+  border-top-color: #E2E8F0;
+}
+
+[data-theme="light"] .modal-card {
+  background: #FFFFFF;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-200);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+  background: var(--red-glass);
+  border-color: rgba(232,35,42,0.4);
+  transform: rotate(20deg) scale(1.05);
 }
 
 .about-text { order: 1; }
