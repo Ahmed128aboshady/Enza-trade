@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enza Trade Co. — Premium chemical raw materials trading company based in Alexandria, Egypt. Specialized in PVC stabilizers, plasticizers, and industrial chemicals." />
+  <meta name="keywords" content="Enza Trade, chemical trading, PVC stabilizer, DOP plasticizer, lead stabilizer, Alexandria Egypt, industrial chemicals" />
+  <meta property="og:title" content="Enza Trade Co. | Premium Chemical Raw Materials" />
+  <meta property="og:description" content="Your trusted partner in chemical raw materials — from China to Egypt and beyond." />
+  <title>Enza Trade Co. | Premium Chemical Raw Materials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js for 3D Molecule Interactive Effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== PARTICLE & THREE.JS CANVAS ===== -->
+  <canvas id="particle-canvas"></canvas>
+  <div id="three-container"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="nav-logo-link">
+        <img src="logo.png" alt="Enza Trade Logo" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero"     class="nav-link active" id="nav-home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#about"    class="nav-link" id="nav-about" data-i18n="nav_about">About</a></li>
+        <li><a href="#products" class="nav-link" id="nav-products" data-i18n="nav_products">Products</a></li>
+        <li><a href="#coa"      class="nav-link" id="nav-coa" data-i18n="nav_coa">COA Verification</a></li>
+        <li><a href="#services" class="nav-link" id="nav-services" data-i18n="nav_services">Services</a></li>
+        <li><a href="#contact"  class="nav-link" id="nav-contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <!-- Language Switcher Button -->
+      <button class="lang-toggle-btn" id="lang-toggle" aria-label="Switch language">
+        <span class="lang-flag">🌐</span>
+        <span class="lang-text" id="lang-text">العربية</span>
+      </button>
+
+      <a href="#contact" class="btn btn-primary nav-cta" id="nav-cta-btn" data-i18n="nav_cta">Get a Quote</a>
+
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 3D Rotating Molecular Structure -->
+    <div class="molecule-wrapper" aria-hidden="true">
+      <div class="molecule" id="molecule">
+        <div class="atom atom-center"></div>
+        <div class="orbit orbit-1"><div class="atom atom-sm"></div></div>
+        <div class="orbit orbit-2"><div class="atom atom-sm"></div></div>
+        <div class="orbit orbit-3"><div class="atom atom-sm"></div></div>
+        <div class="orbit orbit-4"><div class="atom atom-xs"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero_badge">Chemical Importer &amp; B2B Distributor</span>
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        <span data-i18n="hero_title_1">Powering Industry With</span><br />
+        <span class="gradient-text" data-i18n="hero_title_2">Premium Chemical</span><br />
+        <span data-i18n="hero_title_3">Raw Materials</span>
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle" data-i18n="hero_subtitle">
+        Enza Trade Co. imports world-class chemical raw materials directly from leading Chinese manufacturers and distributes them to factories and companies across Egypt with guaranteed COA quality.
+      </p>
+      <div class="hero-actions" id="hero-actions">
+        <a href="#products" class="btn btn-primary btn-lg" id="hero-explore-btn">
+          <span data-i18n="hero_btn_explore">Explore Products</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#coa" class="btn btn-ghost btn-lg" id="hero-coa-btn">
+          <span data-i18n="hero_btn_coa">Verify COA Batch</span>
+        </a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label" data-i18n="stat_products">Products Imported</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label" data-i18n="stat_years">Years Experience</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="200">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label" data-i18n="stat_clients">Factories Supplied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" id="scroll-indicator">
+      <div class="scroll-dot"></div>
+      <span data-i18n="scroll">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual" id="about-visual">
+          <div class="about-card glass-card">
+            <div class="about-icon-wrap"><div class="about-icon">🌏</div></div>
+            <h3 data-i18n="about_c1_title">Direct Import From China</h3>
+            <p data-i18n="about_c1_desc">Direct sourcing and import from top-tier Chinese chemical plants to guarantee purity and market-leading prices.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon-wrap"><div class="about-icon">🏆</div></div>
+            <h3 data-i18n="about_c2_title">COA Verified Quality</h3>
+            <p data-i18n="about_c2_desc">Every imported batch includes full lab Certificate of Analysis (COA) documentation and verified specifications.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon-wrap"><div class="about-icon">⚡</div></div>
+            <h3 data-i18n="about_c3_title">Logistics &amp; Delivery</h3>
+            <p data-i18n="about_c3_desc">Complete ocean shipping from Qingdao to Alexandria port, customs clearance, and direct factory delivery.</p>
+          </div>
+        </div>
+        <div class="about-text" id="about-text">
+          <div class="section-label" data-i18n="about_label">Import &amp; Distribution</div>
+          <h2 class="section-title"><span data-i18n="about_title_1">Egypt's Premier</span> <span class="gradient-text" data-i18n="about_title_2">Chemical Importer &amp;</span> <span data-i18n="about_title_3">Supply Partner</span></h2>
+          <p class="section-desc" data-i18n="about_p1">
+            Located in the heart of Alexandria — at 15 Mostafa Sabry Street, Ibrahimia — Enza Trade Co. is a premier importer and distributor of industrial chemical raw materials. We connect global chemical manufacturers in China directly with Egyptian factories and industrial plants.
+          </p>
+          <p class="section-desc" data-i18n="about_p2">
+            We specialize in importing, stocking, and distributing high-purity PVC heat stabilizers, plasticizers, and specialty compounds — providing complete B2B supply chain solutions with full lab quality assurance.
+          </p>
+          <div class="about-features">
+            <div class="feature-item" id="feat-1"><div class="feature-icon">✓</div><span data-i18n="feat_1">Direct import from certified Chinese factories</span></div>
+            <div class="feature-item" id="feat-2"><div class="feature-icon">✓</div><span data-i18n="feat_2">Complete customs clearance &amp; logistics management</span></div>
+            <div class="feature-item" id="feat-3"><div class="feature-icon">✓</div><span data-i18n="feat_3">Full COA lab test reports on every shipment</span></div>
+            <div class="feature-item" id="feat-4"><div class="feature-icon">✓</div><span data-i18n="feat_4">Reliable B2B supply for factories across Egypt</span></div>
+          </div>
+          <a href="#contact" class="btn btn-primary" id="about-cta-btn" data-i18n="about_btn">Partner With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="section products" id="products">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-label" data-i18n="prod_label">Our Catalog</div>
+        <h2 class="section-title"><span data-i18n="prod_title_1">Premium</span> <span class="gradient-text" data-i18n="prod_title_2">Chemical Products</span></h2>
+        <p class="section-desc" data-i18n="prod_desc">High-purity raw materials for plastics, rubber, coatings, and industrial manufacturing.</p>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card" id="product-1">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube">
+                <div class="face front">Pb</div><div class="face back">Pb</div>
+                <div class="face left">ST</div><div class="face right">AB</div>
+                <div class="face top">G20</div><div class="face bottom">G20</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-badge" data-i18n="badge_bestseller">Best Seller</div>
+          <h3 class="product-title" data-i18n="p1_title">Lead Stabilizer G20</h3>
+          <p class="product-desc" data-i18n="p1_desc">White flake PVC heat stabilizer with superior thermal stability. 22% metal content (PbO base). Ideal for rigid PVC pipes and profiles.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key" data-i18n="spec_form">Form</span><span class="spec-val" data-i18n="p1_s1">White Flake</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_metal">Metal Content</span><span class="spec-val">22 ± 1.5%</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_heat">Heating Loss</span><span class="spec-val">≤ 1.0%</span></div>
+          </div>
+          <button class="btn btn-outline product-btn" onclick="openProductModal('p1')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card featured" id="product-2">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube cube-blue">
+                <div class="face front">DO</div><div class="face back">DO</div>
+                <div class="face left">DP</div><div class="face right">DP</div>
+                <div class="face top">99%</div><div class="face bottom">99%</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-badge badge-featured" data-i18n="badge_premium">Premium</div>
+          <h3 class="product-title" data-i18n="p2_title">DOP Plasticizer</h3>
+          <p class="product-desc" data-i18n="p2_desc">Ultra-high purity Dioctyl Phthalate (≥99.69%) — transparent oily liquid with excellent flexibility, low volatility, and electrical resistance.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key" data-i18n="spec_purity">Purity</span><span class="spec-val">≥ 99.5%</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_flash">Flash Point</span><span class="spec-val">≥ 200°C</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_density">Density</span><span class="spec-val">0.982–0.988</span></div>
+          </div>
+          <button class="btn btn-primary product-btn" onclick="openProductModal('p2')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" id="product-3">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube cube-green">
+                <div class="face front">Ca</div><div class="face back">Zn</div>
+                <div class="face left">ST</div><div class="face right">AB</div>
+                <div class="face top">CZ</div><div class="face bottom">CZ</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-badge badge-new" data-i18n="badge_new">New</div>
+          <h3 class="product-title" data-i18n="p3_title">Ca-Zn Stabilizer</h3>
+          <p class="product-desc" data-i18n="p3_desc">Eco-friendly calcium-zinc stabilizer — lead-free solution for flexible and semi-rigid PVC applications with excellent compatibility.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key" data-i18n="spec_type">Type</span><span class="spec-val" data-i18n="p3_s1">Lead-Free</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_app">Application</span><span class="spec-val" data-i18n="p3_s2">Flex. PVC</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_form">Form</span><span class="spec-val">Powder/Liquid</span></div>
+          </div>
+          <button class="btn btn-outline product-btn" onclick="openProductModal('p3')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" id="product-4">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube cube-purple">
+                <div class="face front">TiO</div><div class="face back">TiO</div>
+                <div class="face left">₂</div><div class="face right">₂</div>
+                <div class="face top">R</div><div class="face bottom">R</div>
+              </div>
+            </div>
+          </div>
+          <h3 class="product-title" data-i18n="p4_title">Titanium Dioxide</h3>
+          <p class="product-desc" data-i18n="p4_desc">High-whiteness rutile TiO₂ for coatings, plastics, and paper — providing superior opacity, brightness, and UV protection.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key">Grade</span><span class="spec-val">Rutile R</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_white">Whiteness</span><span class="spec-val">≥ 98%</span></div>
+            <div class="spec"><span class="spec-key">TiO₂ Content</span><span class="spec-val">≥ 93%</span></div>
+          </div>
+          <button class="btn btn-outline product-btn" onclick="openProductModal('p4')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" id="product-5">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube cube-orange">
+                <div class="face front">CPE</div><div class="face back">CPE</div>
+                <div class="face left">35</div><div class="face right">35</div>
+                <div class="face top">IM</div><div class="face bottom">IM</div>
+              </div>
+            </div>
+          </div>
+          <h3 class="product-title" data-i18n="p5_title">CPE 135A Impact Modifier</h3>
+          <p class="product-desc" data-i18n="p5_desc">Chlorinated Polyethylene impact modifier enhancing toughness and impact resistance in PVC compounds and polymer blends.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key">Chlorine</span><span class="spec-val">35 ± 2%</span></div>
+            <div class="spec"><span class="spec-key">Elongation</span><span class="spec-val">≥ 700%</span></div>
+            <div class="spec"><span class="spec-key" data-i18n="spec_form">Form</span><span class="spec-val">White Powder</span></div>
+          </div>
+          <button class="btn btn-outline product-btn" onclick="openProductModal('p5')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" id="product-6">
+          <div class="product-glow"></div>
+          <div class="product-icon-wrap">
+            <div class="product-3d-icon">
+              <div class="cube cube-teal">
+                <div class="face front">SBS</div><div class="face back">SBS</div>
+                <div class="face left">LB</div><div class="face right">LB</div>
+                <div class="face top">TR</div><div class="face bottom">TR</div>
+              </div>
+            </div>
+          </div>
+          <h3 class="product-title" data-i18n="p6_title">SBS / SEBS Rubber</h3>
+          <p class="product-desc" data-i18n="p6_desc">Thermoplastic elastomers for adhesives, sealants, asphalt modification, and flexible compound manufacturing.</p>
+          <div class="product-specs">
+            <div class="spec"><span class="spec-key" data-i18n="spec_type">Type</span><span class="spec-val">Linear/Radial</span></div>
+            <div class="spec"><span class="spec-key">Styrene</span><span class="spec-val">30–35%</span></div>
+            <div class="spec"><span class="spec-key">Grade</span><span class="spec-val">Various</span></div>
+          </div>
+          <button class="btn btn-outline product-btn" onclick="openProductModal('p6')">
+            <span data-i18n="btn_sample">Request Sample</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COA BATCH VERIFICATION SECTION ===== -->
+  <section class="section coa-section" id="coa">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-label" data-i18n="coa_label">Lab Assurance</div>
+        <h2 class="section-title"><span data-i18n="coa_title_1">Batch Quality &amp;</span> <span class="gradient-text" data-i18n="coa_title_2">COA Verification</span></h2>
+        <p class="section-desc" data-i18n="coa_desc">Search or test batch parameters live to verify lab analysis certificates for shipments imported by Enza Trade.</p>
+      </div>
+
+      <div class="coa-widget glass-card">
+        <div class="coa-search-bar">
+          <input type="text" id="coa-input" placeholder="Enter Batch No. e.g. 2603251 or 20260314001..." />
+          <button class="btn btn-primary" id="coa-search-btn">
+            <span data-i18n="coa_btn_verify">Verify Batch</span>
+          </button>
+        </div>
+
+        <div class="coa-quick-pills">
+          <span class="pill-label" data-i18n="coa_quick">Quick Test Batches:</span>
+          <button class="coa-pill" onclick="searchCoa('2603251')">Batch #2603251 (Lead Stabilizer G20)</button>
+          <button class="coa-pill" onclick="searchCoa('20260314001')">Batch #20260314001 (DOP Plasticizer)</button>
+        </div>
+
+        <!-- COA Result Card -->
+        <div class="coa-result-display" id="coa-result" style="display: none;">
+          <div class="coa-header-meta">
+            <div>
+              <div class="coa-status-badge pass" id="coa-status">STATUS: PASS</div>
+              <h3 id="coa-product-name">LEAD STABILIZER G20</h3>
+              <p class="coa-sub" id="coa-invoice">Invoice No: SME26030903 | Exporter: Sinochem Middle East Corp</p>
+            </div>
+            <div class="coa-qr-wrap">
+              <div class="coa-stamp">ENZA TRADE VERIFIED</div>
+            </div>
+          </div>
+
+          <div class="coa-details-grid">
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m1">Importer / Buyer</span><span class="c-val" id="coa-buyer">ENZA TRADE CO. (Alexandria, Egypt)</span></div>
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m2">Port of Loading</span><span class="c-val" id="coa-port-load">QINGDAO, CHINA</span></div>
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m3">Port of Destination</span><span class="c-val" id="coa-port-dest">ALEXANDRIA OLD PORT, EGYPT</span></div>
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m4">Quantity</span><span class="c-val" id="coa-qty">6000 KGS</span></div>
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m5">Manufacture Date</span><span class="c-val" id="coa-mfg">2026.03.25</span></div>
+            <div class="coa-meta-item"><span class="c-key" data-i18n="coa_m6">Expiry Date</span><span class="c-val" id="coa-exp">2027.03.24</span></div>
+          </div>
+
+          <div class="coa-table-wrapper">
+            <h4>Lab Test Analysis Results</h4>
+            <table class="coa-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_item">Item Tested</th>
+                  <th data-i18n="th_spec">Specification Standard</th>
+                  <th data-i18n="th_res">Actual Lab Result</th>
+                  <th data-i18n="th_eval">Evaluation</th>
+                </tr>
+              </thead>
+              <tbody id="coa-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-label" data-i18n="svc_label">What We Do</div>
+        <h2 class="section-title"><span data-i18n="svc_title_1">End-to-End</span> <span class="gradient-text" data-i18n="svc_title_2">Trade Services</span></h2>
+      </div>
+      <div class="services-grid" id="services-grid">
+        <div class="service-card glass-card" id="svc-1">
+          <div class="service-icon">🔬</div>
+          <h3 data-i18n="s1_title">Quality Testing & COA</h3>
+          <p data-i18n="s1_desc">Every batch is tested against strict specifications. Full Certificate of Analysis provided with every shipment.</p>
+        </div>
+        <div class="service-card glass-card" id="svc-2">
+          <div class="service-icon">🚢</div>
+          <h3 data-i18n="s2_title">Import & Logistics</h3>
+          <p data-i18n="s2_desc">Seamless shipping from Chinese ports to Alexandria — we handle customs clearance, documentation, and delivery.</p>
+        </div>
+        <div class="service-card glass-card" id="svc-3">
+          <div class="service-icon">🤝</div>
+          <h3 data-i18n="s3_title">Technical Support</h3>
+          <p data-i18n="s3_desc">Our chemical experts provide formulation assistance and application guidance to maximize your production efficiency.</p>
+        </div>
+        <div class="service-card glass-card" id="svc-4">
+          <div class="service-icon">📦</div>
+          <h3 data-i18n="s4_title">Custom Packaging</h3>
+          <p data-i18n="s4_desc">Flexible packaging options from 25kg bags to bulk containers — tailored to your storage and handling requirements.</p>
+        </div>
+        <div class="service-card glass-card" id="svc-5">
+          <div class="service-icon">💱</div>
+          <h3 data-i18n="s5_title">Competitive Pricing</h3>
+          <p data-i18n="s5_desc">Direct manufacturer relationships mean we deliver the best market prices without compromising on quality.</p>
+        </div>
+        <div class="service-card glass-card" id="svc-6">
+          <div class="service-icon">🌐</div>
+          <h3 data-i18n="s6_title">Market Intelligence</h3>
+          <p data-i18n="s6_desc">Stay ahead with our regular market reports on chemical prices, supply trends, and new product availability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY ENZA SECTION ===== -->
+  <section class="section why-enza" id="why-enza">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-text" id="why-text">
+          <div class="section-label" data-i18n="why_label">Why Choose Us</div>
+          <h2 class="section-title"><span data-i18n="why_t1">Built on</span> <span class="gradient-text" data-i18n="why_t2">Trust</span> &amp; <span data-i18n="why_t3">Excellence</span></h2>
+          <p class="section-desc" data-i18n="why_desc">
+            In the chemical trading industry, reliability isn't just a feature — it's everything.
+            Enza Trade delivers consistent quality, transparent documentation, and partnership that grows with your business.
+          </p>
+          <div class="why-list">
+            <div class="why-item" id="why-1">
+              <div class="why-number">01</div>
+              <div>
+                <h4 data-i18n="w1_h">Verified Suppliers</h4>
+                <p data-i18n="w1_p">We partner only with audited, certified Chinese manufacturers with proven track records.</p>
+              </div>
+            </div>
+            <div class="why-item" id="why-2">
+              <div class="why-number">02</div>
+              <div>
+                <h4 data-i18n="w2_h">Full Transparency</h4>
+                <p data-i18n="w2_p">Every order includes complete lab test reports, COA, and batch traceability.</p>
+              </div>
+            </div>
+            <div class="why-item" id="why-3">
+              <div class="why-number">03</div>
+              <div>
+                <h4 data-i18n="w3_h">Local Expertise</h4>
+                <p data-i18n="w3_p">Based in Alexandria — we understand the Egyptian market and regulatory landscape.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual" id="why-visual">
+          <div class="why-globe">
+            <div class="globe-ring ring-1"></div>
+            <div class="globe-ring ring-2"></div>
+            <div class="globe-ring ring-3"></div>
+            <div class="globe-core">
+              <img src="logo.png" alt="Enza Trade" class="globe-logo" />
+            </div>
+            <div class="trade-route route-1"><div class="trade-dot"></div></div>
+            <div class="trade-route route-2"><div class="trade-dot"></div></div>
+            <div class="trade-label tl-china">🇨🇳 China</div>
+            <div class="trade-label tl-egypt">🇪🇬 Egypt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-label" data-i18n="cnt_label">Get In Touch</div>
+        <h2 class="section-title"><span data-i18n="cnt_t1">Start Your</span> <span class="gradient-text" data-i18n="cnt_t2">Partnership</span> <span data-i18n="cnt_t3">Today</span></h2>
+        <p class="section-desc" data-i18n="cnt_desc">Ready to source premium chemicals? Fill in the form and our team will respond within 24 hours.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info" id="contact-info">
+          <div class="info-item glass-card" id="info-address">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4 data-i18n="ci1_h">Our Office</h4>
+              <p data-i18n="ci1_p">15 Mostafa Sabry Street<br />Ibrahimia, Alexandria<br />Egypt</p>
+            </div>
+          </div>
+          <div class="info-item glass-card" id="info-email">
+            <div class="info-icon">✉️</div>
+            <div>
+              <h4 data-i18n="ci2_h">Email Us</h4>
+              <p>info@enzatrade.com</p>
+            </div>
+          </div>
+          <div class="info-item glass-card" id="info-phone">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4 data-i18n="ci3_h">Call Us</h4>
+              <p>+20 3 5932087</p>
+            </div>
+          </div>
+          <div class="info-item glass-card" id="info-hours">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4 data-i18n="ci4_h">Business Hours</h4>
+              <p data-i18n="ci4_p">Sun – Thu: 9:00 AM – 6:00 PM<br />Fri – Sat: Closed</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form glass-card" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-name" data-i18n="fl_name">Full Name *</label>
+              <input type="text" id="form-name" name="name" placeholder="Ahmed Mohamed" required />
+            </div>
+            <div class="form-group">
+              <label for="form-company" data-i18n="fl_comp">Company</label>
+              <input type="text" id="form-company" name="company" placeholder="Your Company" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-email" data-i18n="fl_email">Email *</label>
+              <input type="email" id="form-email" name="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="form-phone" data-i18n="fl_phone">Phone</label>
+              <input type="tel" id="form-phone" name="phone" placeholder="+20 1XX XXX XXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="form-product" data-i18n="fl_prod">Product of Interest</label>
+            <select id="form-product" name="product">
+              <option value="" data-i18n="opt_select">Select a product…</option>
+              <option value="lead-stabilizer">Lead Stabilizer G20</option>
+              <option value="dop">DOP Plasticizer</option>
+              <option value="cazn">Ca-Zn Stabilizer</option>
+              <option value="tio2">Titanium Dioxide</option>
+              <option value="cpe">CPE 135A Impact Modifier</option>
+              <option value="sbs">SBS / SEBS Rubber</option>
+              <option value="other">Other / Multiple Products</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-message" data-i18n="fl_msg">Message *</label>
+            <textarea id="form-message" name="message" rows="4" placeholder="Tell us about your requirements — quantity, grade, timeline…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
+            <span id="form-btn-text" data-i18n="btn_send">Send Message</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+          <div class="form-success" id="form-success">
+            <span>🎉</span> <span data-i18n="msg_sent">Message sent! We'll be in touch within 24 hours.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card glass-card">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div class="modal-header">
+        <h3 id="modal-title">Product Details</h3>
+        <span class="product-badge" id="modal-badge">Chemical</span>
+      </div>
+      <div class="modal-body">
+        <p id="modal-desc">Detailed specification information...</p>
+        <div class="modal-specs-grid" id="modal-specs">
+          <!-- Populated by JS -->
+        </div>
+        <div class="modal-action-box">
+          <h4>Inquire About This Chemical</h4>
+          <p>Get instant price quotes, COA parameters, and delivery schedules.</p>
+          <a href="#contact" onclick="closeProductModal()" class="btn btn-primary btn-full">Fill Quick Quote Form</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Enza Trade" class="footer-logo" />
+          <p data-i18n="footer_brand">Egypt's trusted partner in premium chemical raw materials — bridging global quality with local expertise.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 1 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="f_quick">Quick Links</h4>
+          <ul>
+            <li><a href="#hero" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+            <li><a href="#products" data-i18n="nav_products">Products</a></li>
+            <li><a href="#coa" data-i18n="nav_coa">COA Verification</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="nav_products">Products</h4>
+          <ul>
+            <li><a href="#products">Lead Stabilizer G20</a></li>
+            <li><a href="#products">DOP Plasticizer</a></li>
+            <li><a href="#products">Ca-Zn Stabilizer</a></li>
+            <li><a href="#products">Titanium Dioxide</a></li>
+            <li><a href="#products">CPE 135A</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 data-i18n="nav_contact">Contact</h4>
+          <p>📍 15 Mostafa Sabry St, Ibrahimia, Alexandria, Egypt</p>
+          <p>✉️ info@enzatrade.com</p>
+          <p>📞 +20 3 5932087</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Enza Trade Co. All rights reserved.</p>
+        <p>Designed with ❤️ in Alexandria, Egypt</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
