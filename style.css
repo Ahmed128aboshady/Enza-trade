@@ -38,9 +38,11 @@
   --font-body: 'Inter', sans-serif;
   --font-ar:   'Cairo', sans-serif;
 /* ── LIGHT MODE THEME OVERRIDES ────────────────────────── */
-[data-theme="light"] {
+html[data-theme="light"],
+:root[data-theme="light"] {
   --dark-950:  #F8FAFC;
   --dark-900:  #FFFFFF;
+  --dark-850:  #F1F5F9;
   --dark-800:  #F1F5F9;
   --dark-700:  #E2E8F0;
   --dark-600:  #CBD5E1;
@@ -55,39 +57,65 @@
   --red-glass: rgba(232, 35, 42, 0.08);
 }
 
-[data-theme="light"] .navbar.scrolled {
-  background: rgba(255, 255, 255, 0.9);
+html[data-theme="light"] body {
+  background: #F8FAFC;
+  color: #1E293B;
+}
+
+html[data-theme="light"] .about,
+html[data-theme="light"] .coa-section,
+html[data-theme="light"] .why-enza {
+  background: #F8FAFC;
+}
+
+html[data-theme="light"] .products,
+html[data-theme="light"] .services,
+html[data-theme="light"] .contact {
+  background: #FFFFFF;
+}
+
+html[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.92);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="light"] .nav-links.open {
+html[data-theme="light"] .nav-links.open {
   background: rgba(255, 255, 255, 0.98);
 }
 
-[data-theme="light"] .hero-badge {
+html[data-theme="light"] .hero-badge {
   background: rgba(232, 35, 42, 0.06);
   border-color: rgba(232, 35, 42, 0.2);
 }
 
-[data-theme="light"] .product-card,
-[data-theme="light"] .service-card,
-[data-theme="light"] .about-card,
-[data-theme="light"] .coa-widget,
-[data-theme="light"] .contact-form,
-[data-theme="light"] .info-item,
-[data-theme="light"] .why-item,
-[data-theme="light"] .m-spec-box {
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .service-card,
+html[data-theme="light"] .about-card,
+html[data-theme="light"] .coa-widget,
+html[data-theme="light"] .contact-form,
+html[data-theme="light"] .info-item,
+html[data-theme="light"] .why-item,
+html[data-theme="light"] .coa-meta-item,
+html[data-theme="light"] .m-spec-box {
   background: #FFFFFF;
   border-color: rgba(0, 0, 0, 0.08);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
-[data-theme="light"] .footer {
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: #F1F5F9;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0F172A;
+}
+
+html[data-theme="light"] .footer {
   background: #F1F5F9;
   border-top-color: #E2E8F0;
 }
 
-[data-theme="light"] .modal-card {
+html[data-theme="light"] .modal-card {
   background: #FFFFFF;
 }
 
@@ -360,9 +388,10 @@ ul { list-style: none; }
 .nav-links {
   display: flex;
   gap: 8px;
-  margin-left: auto;
   align-items: center;
 }
+[dir="ltr"] .nav-links { margin-left: 24px; margin-right: auto; }
+[dir="rtl"] .nav-links { margin-right: 24px; margin-left: auto; }
 .nav-link {
   font-family: var(--font-main);
   font-weight: 500;
